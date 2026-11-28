@@ -156,7 +156,9 @@
 
         if (btnReagendar) {
             btnReagendar.addEventListener("click", () => {
-                alert("Funcionalidade de reagendamento em desenvolvimento.");
+                sessionStorage.setItem("consultaSelecionada", JSON.stringify(c));
+                const query = c.id != null ? `?id=${encodeURIComponent(c.id)}` : "";
+                window.location.href = `reagendar.html${query}`;
             });
         }
 

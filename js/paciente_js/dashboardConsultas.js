@@ -7,6 +7,7 @@
     const multiplasConsultasContainer = document.getElementById("multiplas-consultas");
     const cardSemConsulta = document.getElementById("card-sem-consulta");
     const listaConsultasDashboard = document.getElementById("lista-consultas-dashboard");
+    let consultasDoDashboard = [];
 
     if (!pacienteCpf || !token) return;
 
@@ -54,6 +55,7 @@
             }
 
             const consultasComMedicos = await completarDadosDosMedicos(consultasAtivas);
+            consultasDoDashboard = consultasComMedicos;
 
             if (consultasComMedicos.length === 1) {
                 exibirUnicaConsulta(consultasComMedicos[0]);
@@ -343,8 +345,17 @@
         window.location.href = `tela_paciente/cancelarConsulta.html${query}`;
     };
 
-    window.reagendarConsulta = function () {
-        alert("Funcionalidade de reagendamento em desenvolvimento.");
+    window.reagendarConsulta = function (idConsulta) {
+        const consulta = idConsulta != null
+            ? consultasDoDashboard.find((c) => String(c.id) === String(idConsulta))
+            : null;
+
+        if (consulta) {
+            sessionStorage.setItem("consultaSelecionada", JSON.stringify(consulta));
+        }
+
+        const query = idConsulta != null ? `?id=${encodeURIComponent(idConsulta)}` : "";
+        window.location.href = `tela_paciente/reagendar.html${query}`;
     };
 
     carregarConsultasDashboard();

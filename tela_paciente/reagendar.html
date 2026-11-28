@@ -6,7 +6,7 @@
   <title>Reagendar Consulta - MedTriage</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="booking-page">
 
   <header class="patient-header">
     <div class="patient-header-container">
@@ -32,7 +32,7 @@
 
   <main class="dashboard-main">
 
-    <a href="detalher.html" class="back-link-page" id="back-detalhes">
+    <a href="detalhesConsulta.html" class="back-link-page" id="back-detalhes">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
       </svg>
@@ -50,7 +50,7 @@
 
         <div class="dias-grid" id="dias-grid"></div>
 
-        <div class="horarios-grid" id="horarios-container">
+        <div class="horarios-grid-container" id="horarios-container">
           <p style="color: var(--text-muted); padding: 20px 0;">
             Selecione um dia para ver os horários disponíveis.
           </p>
@@ -96,17 +96,18 @@
     </div>
 
     <div class="action-buttons" style="margin-top: 32px;">
-      <a href="detalhes.html" class="btn btn-outline" style="width: auto;" id="btn-cancelar">
+      <a href="detalhesConsulta.html" class="btn btn-outline" style="width: auto;" id="btn-cancelar">
         Cancelar
       </a>
-        <a id="btn-confirmar-reagendamento" class="btn btn-primary" style="width: auto;" href="../paciente.html">
+        <button id="btn-confirmar-reagendamento" class="btn btn-primary" style="width: auto;" type="button" disabled>
           Confirmar reagendamento
-        </a>
+        </button>
     </div>
 
   </main>
 
-  <script src="js/paciente_js/menu.js"></script>
-  <script src="js/reagendar_consulta.js"></script>
+  <script src="../js/paciente_js/menu.js"></script>
+  <script src="../js/paciente_js/configName.js"></script>
+  <script src="../js/paciente_js/reagendar_consulta.js"></script>
 </body>
 </html>
