@@ -34,6 +34,189 @@
             white-space: nowrap;
         }
 
+        /* Mantém a navegação em uma linha própria antes de começar a colidir. */
+        @media (max-width: 960px) {
+            .patient-header {
+                padding: 12px 0;
+            }
+
+            .patient-header-container {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 12px 20px;
+                align-items: center;
+            }
+
+            .patient-header .brand {
+                grid-column: 1;
+                grid-row: 1;
+                min-width: 0;
+                margin: 0;
+            }
+
+            .patient-header .patient-user-area {
+                grid-column: 2;
+                grid-row: 1;
+                justify-self: end;
+                gap: 12px;
+            }
+
+            .patient-header .patient-nav {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px 18px;
+                width: 100%;
+                margin: 0;
+                padding-top: 4px;
+            }
+
+            .patient-header .patient-nav a {
+                flex: 0 0 auto;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+        }
+
+        /* No celular, todas as opções ficam visíveis em uma grade, sem rolagem lateral. */
+        @media (max-width: 760px) {
+            .patient-header {
+                padding: 12px 0 0;
+            }
+
+            .patient-header-container {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 12px 8px;
+                padding: 0 16px;
+            }
+
+            .patient-header .brand {
+                grid-column: 1;
+                grid-row: 1;
+                gap: 8px;
+                min-width: 0;
+                font-size: 20px;
+            }
+
+            .patient-header .brand svg {
+                width: 30px;
+                height: 30px;
+                flex-shrink: 0;
+            }
+
+            .patient-user-area {
+                grid-column: 2;
+                grid-row: 1;
+                justify-self: end;
+                gap: 8px;
+                min-width: 0;
+                font-size: 13px;
+            }
+
+            .patient-user-area .user-greeting {
+                display: none;
+            }
+
+            .patient-user-area .btn {
+                min-height: 40px;
+                padding: 7px 13px !important;
+            }
+
+            .patient-header .patient-nav {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0 12px;
+                width: 100%;
+                margin: 0;
+                padding: 6px 0 0;
+            }
+
+            .patient-header .patient-nav a {
+                display: flex;
+                align-items: center;
+                min-width: 0;
+                min-height: 44px;
+                padding: 8px;
+                font-size: 13px;
+                line-height: 1.25;
+                white-space: normal;
+                border-bottom: 0;
+                border-radius: 8px;
+            }
+
+            .patient-header .patient-nav a.active {
+                color: var(--primary);
+                background: #F0F9FF;
+                border-bottom: 0;
+            }
+
+            .dashboard-main {
+                width: 100%;
+                padding: 24px 16px;
+            }
+
+            .welcome-section {
+                margin-bottom: 22px;
+            }
+
+            .welcome-section h1 {
+                font-size: 22px;
+                line-height: 1.25;
+            }
+
+            .stats-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+                margin: 20px 0 24px;
+            }
+
+            .stat-card {
+                min-width: 0;
+                padding: 14px 16px;
+                gap: 14px;
+            }
+
+            .stat-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                font-size: 22px;
+            }
+
+            .stat-info {
+                min-width: 0;
+            }
+
+            .stat-info h3 {
+                font-size: 24px;
+            }
+
+            .stat-info p {
+                overflow-wrap: anywhere;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .patient-header-container {
+                padding-right: 12px;
+                padding-left: 12px;
+            }
+
+            .dashboard-main {
+                padding-right: 12px;
+                padding-left: 12px;
+            }
+        }
+
         @media (max-width: 600px) {
             .search-box .btn { width: 100%; height: 48px; }
         }
@@ -176,23 +359,12 @@
         <!-- Resultado da busca -->
         <section
             id="resultado-busca"
+            class="patient-search-results"
             hidden
             aria-label="Resultados da busca"
         >
 
-            <div class="section-header-flex">
-                <h2 class="section-title">
-                    Pacientes encontrados
-                </h2>
-
-                <button
-                    type="button"
-                    id="btn-fechar-busca"
-                    class="btn btn-outline"
-                >
-                    Limpar busca
-                </button>
-            </div>
+            <h2 class="section-title">Pacientes encontrados</h2>
 
             <div class="table-container">
                 <table>
@@ -208,6 +380,22 @@
                     <tbody id="tabela-pacientes-body">
                     </tbody>
                 </table>
+            </div>
+
+            <div class="patient-search-actions">
+                <button
+                    type="button"
+                    id="btn-fechar-busca"
+                    class="btn btn-outline"
+                >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+                        <path d="M3 3v5h5" />
+                    </svg>
+                    Limpar busca
+                </button>
             </div>
 
         </section>
@@ -250,7 +438,7 @@
 
         </section>
 
-        <!-- Próxima consulta -->
+        <!-- Próxima consulta (consulta 1) -->
         <section
             class="next-appointment-card"
             id="card-proxima-consulta"
@@ -267,9 +455,8 @@
                     -
                 </h2>
 
-                <p id="proxima-consulta-info">
-                    -
-                </p>
+                <div id="proxima-consulta-info" class="appointment-details">
+                </div>
 
             </div>
 
@@ -283,20 +470,24 @@
 
         </section>
 
-        <!-- Estado sem consultas -->
+        <!-- Consulta seguinte (consulta 2) ou estado vazio -->
         <section
             class="next-appointment-card empty-state"
-            id="card-sem-consulta"
+            id="card-segunda-consulta"
         >
 
             <div class="appointment-info">
-                <h2>
+                <span class="badge-waiting" id="segunda-badge" style="display: none;">
+                    CONSULTA SEGUINTE
+                </span>
+
+                <h2 id="segunda-consulta-paciente">
                     Nenhuma consulta aguardando atendimento.
                 </h2>
 
-                <p>
+                <div id="segunda-consulta-info" class="appointment-details">
                     Suas próximas consultas aparecerão aqui.
-                </p>
+                </div>
             </div>
 
         </section>
@@ -304,6 +495,8 @@
     </main>
 
     <script src="../js/medico_js/configName.js"></script>
+    <script src="../js/medico_js/dashboardMedico.js"></script>
+    <script src="../js/paciente_js/menu.js"></script>
 
 </body>
 </html>

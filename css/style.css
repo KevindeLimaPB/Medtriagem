@@ -336,6 +336,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 28px;
   margin-bottom: 32px;
 }
 
@@ -350,13 +351,44 @@ body {
 .appointment-info h2 {
   font-size: 18px;
   color: var(--text-main);
-  margin-bottom: 8px;
+  margin: 0 0 12px;
 }
 
 .appointment-info p {
   font-size: 14px;
   color: var(--text-muted);
   margin-bottom: 4px;
+}
+
+.dashboard-main .next-appointment-card:not(.empty-state) .appointment-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.appointment-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 8px 20px;
+  color: #52657A;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.appointment-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.appointment-detail strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.dashboard-main .next-appointment-card:not(.empty-state) > .btn {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 210px;
+  padding: 14px 22px;
 }
 
 .badge-waiting {
@@ -384,7 +416,12 @@ body {
   }
 
   .dashboard-main .next-appointment-card:not(.empty-state) > .btn {
-    width: 100% !important;
+    width: 100%;
+  }
+
+  .appointment-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 
   #lista-consultas-dashboard > .next-appointment-card > div:last-child {
@@ -550,6 +587,86 @@ body {
 .search-box .btn {
   width: auto;
   min-width: 120px;
+}
+
+/* ===== RESULTADOS DA BUSCA DE PACIENTES DO MÉDICO ===== */
+.patient-search-results {
+  margin-top: 20px;
+  padding: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.patient-search-results .section-title {
+  margin-bottom: 14px;
+}
+
+.patient-search-results .table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.patient-search-results table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.patient-search-results th {
+  padding: 13px 16px;
+  background: #F8FAFC;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.patient-search-results td {
+  padding: 15px 16px;
+  border-top: 1px solid #E8EEF3;
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+.patient-search-results tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.patient-search-results td small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted) !important;
+  font-size: 12px;
+}
+
+.patient-search-results tbody td[colspan] {
+  padding: 22px 16px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.patient-search-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.patient-search-actions .btn {
+  width: auto;
+  min-width: 150px;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
 }
 
 .doctor-list {
