@@ -111,95 +111,63 @@
         return mapa[normalizado] || "CLINICA_GERAL";
     }
 
-    async function obterPacienteId() {
-        const cpfNormalizado = pacienteCpf.replace(/\D/g, "");
-        const idSalvo = Number(localStorage.getItem("userId"));
-        if (localStorage.getItem("userIdTipo") === "paciente"
-            && localStorage.getItem("userIdCpf") === cpfNormalizado
-            && Number.isInteger(idSalvo) && idSalvo > 0) {
-            return idSalvo;
-        }
+    async function confirmarAgendamento() {
+        elementos.botaoConfirmar.disabled = true;
+        elementos.botaoConfirmar.textContent = "Processando...";
 
-        const resposta = await fetch(
-            `${API_URL}/pac/buscar-por-cpf/${encodeURIComponent(pacienteCpf)}`,
-            {
-                headers: { Authorization: `Bearer ${token}` },
-                cache: "no-store"
-            }
-        );
+        try {
+            const convenio = agendamento.convenio && agendamento.convenio !== "NOT_FOUND"
+                ? agendamento.convenio
+                : null;
 
-        if (!resposta.ok) {
-            const detalhe = await resposta.text().catch(() => "");
-            throw new Error(detalhe || `Não foi possível buscar o ID do paciente (HTTP ${resposta.status}).`);
-        }
+            const payload = {
+                especialidadeConsulta: mapearEspecialidadeConsulta(medico.especialidade || agendamento.especialidade),
+                planosSaude: convenio,
+                medico: medico.id || medico.matricula || medico.crm, // Identificador seguro do médico
+                pacienteCpf: pacienteCpf.replace(/\D/g, ""),
+                motivo: (agendamento.motivo || "").trim().slice(0, 1000) || null,
+                data_hora: `${agendamento.data}T${agendamento.horario}:00`
+            };
 
-        const id = Number((await resposta.text()).trim());
-        if (!Number.isInteger(id) || id <= 0) {
-            throw new Error("A API retornou um ID de paciente inválido.");
-        }
-
-        localStorage.setItem("userId", String(id));
-        localStorage.setItem("userIdTipo", "paciente");
-        localStorage.setItem("userIdCpf", cpfNormalizado);
-        return id;
-    }
-
-   async function confirmarAgendamento() {
-    elementos.botaoConfirmar.disabled = true;
-    elementos.botaoConfirmar.textContent = "Processando...";
-
-    try {
-        const convenio = agendamento.convenio && agendamento.convenio !== "NOT_FOUND"
-            ? agendamento.convenio
-            : null;
-
-        const payload = {
-            especialidadeConsulta: mapearEspecialidadeConsulta(medico.especialidade || agendamento.especialidade),
-            planosSaude: convenio,
-            medico: medico.crm || medico.nome,
-            pacienteCpf: pacienteCpf.replace(/\D/g, ""),
-            data_hora: `${agendamento.data}T${agendamento.horario}:00`
-        };
-
-        console.log("Enviando payload de agendamento:", payload);
-        const resposta = await fetch(`${API_URL}/consulta`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
-            body: JSON.stringify(payload)
-        });
-
-        if (!resposta.ok) {
-            const erroTexto = await resposta.text().catch(() => "");
-            console.error("API recusou o agendamento:", {
-                status: resposta.status,
-                detalhe: erroTexto,
-                payload
+            console.log("Enviando payload de agendamento:", payload);
+            const resposta = await fetch(`${API_URL}/consulta`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
             });
 
-            let mensagem = `Erro ao agendar (HTTP ${resposta.status}).`;
-            try {
-                mensagem = JSON.parse(erroTexto).response || mensagem;
-            } catch (_) {
-                if (erroTexto) mensagem = erroTexto;
+            if (!resposta.ok) {
+                const erroTexto = await resposta.text().catch(() => "");
+                console.error("API recusou o agendamento:", {
+                    status: resposta.status,
+                    detalhe: erroTexto,
+                    payload
+                });
+
+                let mensagem = `Erro ao agendar (HTTP ${resposta.status}).`;
+                try {
+                    mensagem = JSON.parse(erroTexto).response || mensagem;
+                } catch (_) {
+                    if (erroTexto) mensagem = erroTexto;
+                }
+                throw new Error(mensagem);
             }
-            throw new Error(mensagem);
+
+            sessionStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem("medicoSelecionado");
+            alert("Consulta agendada com sucesso!");
+            window.location.href = "../paciente.html";
+
+        } catch (erro) {
+            console.error("Erro ao confirmar agendamento:", erro);
+            mostrarStatus(erro.message || "Erro ao conectar com o servidor.", true);
+            elementos.botaoConfirmar.disabled = false;
+            elementos.botaoConfirmar.textContent = "Confirmar agendamento";
         }
-
-        sessionStorage.removeItem(STORAGE_KEY);
-        sessionStorage.removeItem("medicoSelecionado");
-        alert("Consulta agendada com sucesso!");
-        window.location.href = "../paciente.html";
-
-    } catch (erro) {
-        console.error("Erro ao confirmar agendamento:", erro);
-        mostrarStatus(erro.message || "Erro ao conectar com o servidor.", true);
-        elementos.botaoConfirmar.disabled = false;
-        elementos.botaoConfirmar.textContent = "Confirmar agendamento";
     }
-}
 
     elementos.botaoConfirmar.addEventListener("click", confirmarAgendamento);
     preencherRevisao();

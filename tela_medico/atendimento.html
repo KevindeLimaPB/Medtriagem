@@ -6,7 +6,7 @@
   <title>Atendimento - MedTriage</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="medical-visit-page">
 
   <header class="patient-header">
     <div class="patient-header-container">
@@ -20,13 +20,12 @@
       <nav class="patient-nav" aria-label="Navegação principal">
         <a href="medico.html">Meus pacientes</a>
         <a href="consultas.html">Ver consultas</a>
-        <a href="atendimentos.html">Histórico de atendimentos</a>
+        <a href="historicoAtendimento.html">Histórico de atendimentos</a>
         <a href="perfil.html">Meu Perfil</a>
       </nav>
       <div class="patient-user-area">
         <span class="user-greeting" id="user-greeting">Olá, Dr(a). [Nome]</span>
-        <button id="btn-logout" class="btn btn-outline" style="padding: 8px 16px; width: auto;"
-        onclick="window.location.href='tela_profissional/login_profissional.html'">Sair</button>
+        <a id="btn-logout" class="btn btn-outline" href="../index.html" style="padding: 8px 16px; width: auto; text-decoration: none;">Sair</a>
       </div>
     </div>
   </header>
@@ -116,6 +115,7 @@
 
   </main>
 
-  <script src="js/medico_js/perfil.js"></script>
+  <script src="../js/medico_js/configName.js"></script>
+  <script src="../js/medico_js/atendimentoMedico.js"></script>
 </body>
 </html>

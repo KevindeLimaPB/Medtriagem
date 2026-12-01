@@ -192,11 +192,11 @@
         }
     }
 
-    // Chamado pelo botão "Iniciar atendimento" (onclick no HTML). Por enquanto só guarda a consulta.
+    // Guarda a consulta selecionada e abre a tela de atendimento.
     window.iniciarAtendimento = function () {
         if (!primeiraConsulta) return;
         sessionStorage.setItem("atendimentoSelecionado", JSON.stringify(primeiraConsulta));
-        alert("Atendimento em desenvolvimento.");
+        window.location.href = "atendimento.html";
     };
 
     // ---------- Busca por CPF ----------
@@ -204,7 +204,7 @@
     function linhaMensagem(texto) {
         const tr = document.createElement("tr");
         const td = document.createElement("td");
-        td.colSpan = 4;
+        td.colSpan = 3;
         td.textContent = texto;
         tr.appendChild(td);
         return tr;
@@ -224,12 +224,14 @@
         tdCpf.textContent = formatarCpf(paciente.cpf);
 
         const tdUltimo = document.createElement("td");
-        tdUltimo.textContent = "Nenhum atendimento ainda";
+        if (paciente.ultimoAtendimento) {
+            const dh = obterDataHora(paciente.ultimoAtendimento);
+            tdUltimo.textContent = `${dh.data}, às ${dh.horario}`;
+        } else {
+            tdUltimo.textContent = "Nenhum atendimento ainda";
+        }
 
-        const tdAcao = document.createElement("td");
-        tdAcao.textContent = "—";
-
-        tr.append(tdNome, tdCpf, tdUltimo, tdAcao);
+        tr.append(tdNome, tdCpf, tdUltimo);
         return tr;
     }
 

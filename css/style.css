@@ -1928,6 +1928,167 @@ a.doctor-card:focus-visible {
   flex-wrap: wrap;
 }
 
+/* ===== ATENDIMENTO MÉDICO RESPONSIVO ===== */
+.medical-visit-page .dashboard-main {
+  width: min(100% - 32px, 900px);
+  padding: 28px 0 48px;
+}
+
+.medical-visit-page .atendimento-container {
+  width: 100%;
+  max-width: none;
+}
+
+.medical-visit-page .atendimento-info-grid > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.medical-visit-page .atendimento-laudo-card {
+  min-width: 0;
+}
+
+.medical-visit-page .textarea-laudo {
+  display: block;
+  min-height: 280px;
+  max-width: 100%;
+}
+
+.medical-visit-page .atendimento-acoes .btn {
+  min-height: 46px;
+}
+
+@media (max-width: 760px) {
+  .medical-visit-page .patient-header {
+    padding: 12px 0 0;
+  }
+
+  .medical-visit-page .patient-header-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 8px;
+    padding: 0 16px;
+  }
+
+  .medical-visit-page .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    gap: 8px;
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .medical-visit-page .brand svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .medical-visit-page .patient-user-area {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .medical-visit-page .patient-user-area .user-greeting {
+    display: none;
+  }
+
+  .medical-visit-page .patient-user-area .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 7px 13px !important;
+  }
+
+  .medical-visit-page .patient-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 8px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .medical-visit-page .patient-nav a {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .medical-visit-page .dashboard-main {
+    width: 100%;
+    padding: 22px 16px 36px;
+  }
+
+  .medical-visit-page .welcome-section {
+    margin: 20px 0 22px;
+  }
+
+  .medical-visit-page .welcome-section h1 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .medical-visit-page .atendimento-info-card,
+  .medical-visit-page .atendimento-laudo-card {
+    padding: 18px 16px;
+    border-radius: 10px;
+  }
+
+  .medical-visit-page .atendimento-info-card {
+    margin-bottom: 16px;
+  }
+
+  .medical-visit-page .atendimento-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .medical-visit-page .textarea-laudo {
+    min-height: 220px;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .medical-visit-page .atendimento-acoes {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .medical-visit-page .atendimento-acoes .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    min-height: 48px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .medical-visit-page .patient-header-container {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .medical-visit-page .dashboard-main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
 /* ===== LAUDOS E HISTÓRICO ===== */
 .laudos-vazio {
   text-align: center;
